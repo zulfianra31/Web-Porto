@@ -1,0 +1,15 @@
+{
+  "name": "zulfian-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal Portfolio of Zulfian - Cyber Security & Web Developer",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}
+
