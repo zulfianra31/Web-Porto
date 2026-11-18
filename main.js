@@ -588,3 +588,95 @@ function handleTerminalCommand(cmd, outputEl) {
   outputEl.scrollTop = outputEl.scrollHeight;
 }
 
+/* ====================================================================
+ * 4. VISUAL DATA EDITOR LOGIC (PRAKTIS UNTUK PEMULA)
+ * ==================================================================== */
+window.openEditorModal = function() {
+  const modal = document.getElementById("editorModal");
+  if (!modal) return;
+
+  const p = portfolioData.profile;
+  const nameInput = document.getElementById("editName");
+  const taglineInput = document.getElementById("editTagline");
+  const statusInput = document.getElementById("editStatus");
+  const bioInput = document.getElementById("editBio");
+  const emailInput = document.getElementById("editEmail");
+  const githubInput = document.getElementById("editGithub");
+  const linkedinInput = document.getElementById("editLinkedin");
+  const tryhackmeInput = document.getElementById("editTryhackme");
+
+  if (nameInput) nameInput.value = p.name || "";
+  if (taglineInput) taglineInput.value = p.tagline || "";
+  if (statusInput) statusInput.value = p.status?.text || "";
+  if (bioInput) bioInput.value = p.shortBio || "";
+  if (emailInput) emailInput.value = p.socials?.email || "";
+  if (githubInput) githubInput.value = p.socials?.github || "";
+  if (linkedinInput) linkedinInput.value = p.socials?.linkedin || "";
+  if (tryhackmeInput) tryhackmeInput.value = p.socials?.tryhackme || "";
+
+  modal.classList.remove("hidden");
+  if (window.lucide) window.lucide.createIcons();
+};
+
+window.closeEditorModal = function() {
+  const modal = document.getElementById("editorModal");
+  if (modal) modal.classList.add("hidden");
+};
+
+window.applyVisualEdits = function() {
+  const p = portfolioData.profile;
+
+  const name = document.getElementById("editName")?.value.trim();
+  const tagline = document.getElementById("editTagline")?.value.trim();
+  const statusText = document.getElementById("editStatus")?.value.trim();
+  const bio = document.getElementById("editBio")?.value.trim();
+  const email = document.getElementById("editEmail")?.value.trim();
+  const github = document.getElementById("editGithub")?.value.trim();
+  const linkedin = document.getElementById("editLinkedin")?.value.trim();
+  const tryhackme = document.getElementById("editTryhackme")?.value.trim();
+
+  if (name) p.name = name;
+  if (tagline) p.tagline = tagline;
+  if (statusText) p.status.text = statusText;
+  if (bio) p.shortBio = bio;
+  if (email) p.socials.email = email;
+  if (github) p.socials.github = github;
+  if (linkedin) p.socials.linkedin = linkedin;
+  if (tryhackme) p.socials.tryhackme = tryhackme;
+
+  // Re-render hero and profile components
+  renderProfile();
+  if (window.lucide) window.lucide.createIcons();
+
+  closeEditorModal();
+  showToast("✓ Profil berhasil diperbarui langsung di halaman!");
+};
+
+window.downloadUpdatedDataJs = function() {
+  // Update in-memory first
+  applyVisualEdits();
+
+  const fileContent = `/**
+ * ====================================================================
+ * DATA KONFIGURASI PORTOFOLIO ZULFIAN
+ * ====================================================================
+ * Diperbarui otomatis melalui Visual Editor
+ */
+
+const portfolioData = ${JSON.stringify(portfolioData, null, 2)};
+`;
+
+  const blob = new Blob([fileContent], { type: "text/javascript;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "data.js";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  showToast("File data.js baru berhasil diunduh!");
+};
+
+
