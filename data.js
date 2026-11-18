@@ -22,7 +22,7 @@ const portfolioData = {
     avatar: "assets/avatar.svg", // Nanti bisa ganti dengan foto Anda
     resumeUrl: "#", // Nanti bisa ganti dengan link Google Drive / file PDF Anda
     socials: {
-      github: "https://github.com",
+      github: "https://github.com/zulfianra31",
       linkedin: "https://linkedin.com",
       tryhackme: "https://tryhackme.com", // Penting untuk reputasi Cyber Security!
       hackthebox: "https://hackthebox.com",
