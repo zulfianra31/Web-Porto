@@ -1,36 +1,93 @@
 <script setup>
-import { ShieldCheck, Sparkles, Terminal } from 'lucide-vue-next'
+import { ref, computed } from 'vue'
+import { portfolioData } from './data/portfolio'
+import BackgroundEffects from './components/BackgroundEffects.vue'
+import Navbar from './components/Navbar.vue'
+import HeroSection from './components/HeroSection.vue'
+import AboutSection from './components/AboutSection.vue'
+import PortfolioShowcase from './components/PortfolioShowcase.vue'
+import ContactSection from './components/ContactSection.vue'
+import Footer from './components/Footer.vue'
+
+const savedLang = typeof window !== 'undefined' ? localStorage.getItem('porto_lang') : null
+const lang = ref(savedLang === 'en' ? 'en' : 'id')
+const activeTab = ref('projects')
+const toast = ref('')
+let toastTimer = null
+
+const t = computed(() => portfolioData.i18n[lang.value])
+
+function setLang(next) {
+  lang.value = next
+  if (typeof window !== 'undefined') {
+    localStorage.setItem('porto_lang', next)
+  }
+}
+
+function showToast(message) {
+  toast.value = message
+  if (toastTimer) clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => {
+    toast.value = ''
+  }, 2800)
+}
 </script>
 
 <template>
-  <main class="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center p-6">
-    <div class="max-w-lg w-full rounded-2xl border border-zinc-800 bg-zinc-900/60 p-8 space-y-5 shadow-2xl">
-      <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-mono text-emerald-400">
-        <Sparkles class="w-3.5 h-3.5" />
-        <span>Vue 3 + Vite + Tailwind CSS v4 Ready</span>
-      </div>
+  <div class="relative min-h-screen bg-[#050510] text-slate-100 flex flex-col">
+    <BackgroundEffects />
 
-      <div class="space-y-2">
-        <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-          <ShieldCheck class="w-6 h-6 text-emerald-400" />
-          Zulfian Portfolio
-        </h1>
-        <p class="text-sm text-zinc-400 leading-relaxed">
-          Fondasi project Vue 3 sudah siap dari nol. Kirim link referensi, screenshot, atau gaya desain yang Anda inginkan untuk mulai membangun komponen-komponennya.
-        </p>
-      </div>
+    <Navbar
+      :brand="portfolioData.profile.brand"
+      :lang="lang"
+      :labels="t.nav"
+      @toggle-lang="setLang"
+    />
 
-      <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 font-mono text-xs text-zinc-400 space-y-1">
-        <div class="flex items-center gap-2 text-emerald-400">
-          <Terminal class="w-3.5 h-3.5" />
-          <span>src/</span>
-        </div>
-        <p class="pl-5">├── App.vue</p>
-        <p class="pl-5">├── main.js</p>
-        <p class="pl-5">├── style.css</p>
-        <p class="pl-5">├── components/</p>
-        <p class="pl-5">└── data/</p>
-      </div>
+    <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8">
+      <HeroSection
+        :profile="portfolioData.profile"
+        :t="t.hero"
+      />
+
+      <AboutSection
+        :profile="portfolioData.profile"
+        :t="t.about"
+        :lang="lang"
+        @select-tab="activeTab = $event"
+        @notify="showToast"
+      />
+
+      <PortfolioShowcase
+        v-model:active-tab="activeTab"
+        :lang="lang"
+        :t="t.showcase"
+        :projects="portfolioData.projects"
+        :certificates="portfolioData.certificates"
+        :tech-stack="portfolioData.techStack"
+        @notify="showToast"
+      />
+
+      <ContactSection
+        :profile="portfolioData.profile"
+        :t="t.contact"
+        :lang="lang"
+        @notify="showToast"
+      />
+    </main>
+
+    <Footer
+      :full-name="portfolioData.profile.fullName"
+      :location="portfolioData.profile.location"
+      :t="t.footer"
+    />
+
+    <!-- Toast Notification -->
+    <div
+      v-if="toast"
+      class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl border border-blue-400/30 bg-[#0a0a1a]/95 backdrop-blur-md text-xs text-slate-100 shadow-2xl"
+    >
+      {{ toast }}
     </div>
-  </main>
+  </div>
 </template>
