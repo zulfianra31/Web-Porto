@@ -25,6 +25,11 @@ const emit = defineEmits(['update:activeTab', 'notify'])
 
 const selectedProject = ref(null)
 const selectedCert = ref(null)
+const brokenCertImages = ref({})
+
+function markCertImageBroken(id) {
+  brokenCertImages.value = { ...brokenCertImages.value, [id]: true }
+}
 
 const tabs = ['projects', 'certificates', 'techstack']
 
@@ -36,6 +41,16 @@ const activeTabIndex = computed(() => {
 const sliderStyle = computed(() => ({
   transform: `translateX(${activeTabIndex.value * 100}%)`,
 }))
+
+// Pre-computed micro-bit tiles (6x3 = 18 digital pixels) that converge & dissolve into the card
+const bitTiles = Array.from({ length: 18 }, (_, i) => {
+  const col = i % 6
+  const row = Math.floor(i / 6)
+  const bx = (col - 2.5) * 18 + ((i * 7) % 11 - 5)
+  const by = (row - 1) * 18 + ((i * 13) % 11 - 5)
+  const delay = ((i * 37) % 240)
+  return { id: i, bx: `${bx}px`, by: `${by}px`, delay: `${delay}ms` }
+})
 
 function handlePlaceholderLink(e, url) {
   if (url === '#') {
@@ -126,28 +141,41 @@ function handlePlaceholderLink(e, url) {
       </div>
     </div>
 
-    <!-- Smooth Tab Content Transition -->
+    <!-- Smooth Bit-Assemble Tab Content Transition -->
     <Transition name="tab-fade" mode="out-in">
       <!-- TAB 1: PROJECTS -->
       <div v-if="activeTab === 'projects'" key="projects" class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <article
           v-for="(project, idx) in projects"
           :key="project.id"
-          :style="{ animationDelay: `${idx * 75}ms` }"
-          class="animate-card-up group relative rounded-2xl border border-white/10 bg-[#0a0a1a]/75 hover:border-blue-400/45 backdrop-blur-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-blue-950/50"
+          :style="{ animationDelay: `${idx * 90}ms` }"
+          class="animate-bit-card group relative rounded-2xl border border-white/10 bg-[#0a0a1a]/75 hover:border-blue-400/45 backdrop-blur-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-blue-950/50"
         >
+          <!-- Digital Bit-Assemble Mosaic Overlay -->
+          <div class="pointer-events-none absolute inset-0 z-20 grid grid-cols-6 grid-rows-3 gap-1 p-1">
+            <span
+              v-for="bit in bitTiles"
+              :key="bit.id"
+              :style="{
+                '--bx': bit.bx,
+                '--by': bit.by,
+                animationDelay: `calc(${idx * 90}ms + ${bit.delay})`,
+              }"
+              class="animate-bit-tile bg-gradient-to-br from-blue-400/40 to-cyan-300/35 border border-sky-300/30"
+            ></span>
+          </div>
+
           <!-- Subtle top shine line on hover -->
           <div class="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
           <div class="p-5 space-y-4">
-            <!-- Visual Preview Banner with Zoom + Shine -->
+            <!-- Visual Preview Banner -->
             <div
               :class="[
                 'relative h-44 rounded-xl border border-white/10 bg-gradient-to-br overflow-hidden flex flex-col items-center justify-center p-5 text-center',
                 project.gradient,
               ]"
             >
-              <!-- Diagonal light sweep on hover -->
               <div class="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
 
               <span class="relative z-10 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#050510]/75 border border-white/10 text-sky-300 mb-3 group-hover:border-sky-400/40 transition-colors">
@@ -173,7 +201,7 @@ function handlePlaceholderLink(e, url) {
               <span
                 v-for="tag in project.tags"
                 :key="tag"
-                class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/10 text-slate-300 group-hover:border-white/15 transition-colors"
+                class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/10 text-slate-300"
               >
                 {{ tag }}
               </span>
@@ -208,11 +236,38 @@ function handlePlaceholderLink(e, url) {
         <div
           v-for="(cert, idx) in certificates"
           :key="cert.id"
-          :style="{ animationDelay: `${idx * 75}ms` }"
+          :style="{ animationDelay: `${idx * 90}ms` }"
           @click="selectedCert = cert"
-          class="animate-card-up group cursor-pointer p-5 rounded-2xl border border-white/10 bg-[#0a0a1a]/75 hover:border-blue-400/45 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-950/40 flex flex-col justify-between gap-4"
+          class="animate-bit-card group relative cursor-pointer p-5 rounded-2xl border border-white/10 bg-[#0a0a1a]/75 hover:border-blue-400/45 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-950/40 flex flex-col justify-between gap-4 overflow-hidden"
         >
+          <!-- Bit-Assemble Overlay -->
+          <div class="pointer-events-none absolute inset-0 z-20 grid grid-cols-6 grid-rows-3 gap-1 p-1">
+            <span
+              v-for="bit in bitTiles"
+              :key="bit.id"
+              :style="{
+                '--bx': bit.bx,
+                '--by': bit.by,
+                animationDelay: `calc(${idx * 90}ms + ${bit.delay})`,
+              }"
+              class="animate-bit-tile bg-gradient-to-br from-blue-400/35 to-cyan-300/30 border border-sky-300/25"
+            ></span>
+          </div>
+
           <div class="space-y-3">
+            <!-- Optional real certificate image preview from public/certificates/ -->
+            <div
+              v-if="cert.image && !brokenCertImages[cert.id]"
+              class="w-full h-36 rounded-xl overflow-hidden border border-white/10 bg-[#050510]"
+            >
+              <img
+                :src="cert.image"
+                :alt="cert.title"
+                @error="markCertImageBroken(cert.id)"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
             <div class="flex items-center justify-between">
               <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-400/20 flex items-center justify-center text-sky-300 group-hover:scale-110 transition-transform">
                 <ShieldCheck class="w-5 h-5" />
@@ -249,8 +304,8 @@ function handlePlaceholderLink(e, url) {
         <div
           v-for="(item, idx) in techStack"
           :key="item.name"
-          :style="{ animationDelay: `${idx * 40}ms` }"
-          class="animate-card-up group p-5 rounded-2xl border border-white/10 bg-[#0a0a1a]/75 hover:border-blue-400/45 hover:bg-blue-500/[0.08] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col items-center justify-center text-center gap-3"
+          :style="{ animationDelay: `${idx * 45}ms` }"
+          class="animate-bit-card group p-5 rounded-2xl border border-white/10 bg-[#0a0a1a]/75 hover:border-blue-400/45 hover:bg-blue-500/[0.08] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col items-center justify-center text-center gap-3"
         >
           <div
             :class="[
@@ -350,7 +405,7 @@ function handlePlaceholderLink(e, url) {
         @click.self="selectedCert = null"
         class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
       >
-        <div class="w-full max-w-md rounded-2xl border border-white/15 bg-[#0a0a1a] p-6 space-y-4 shadow-2xl">
+        <div class="w-full max-w-2xl rounded-2xl border border-white/15 bg-[#0a0a1a] p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
           <div class="flex items-start justify-between gap-4">
             <div>
               <span class="text-xs font-mono text-sky-400">{{ selectedCert.issuer }} · {{ selectedCert.year }}</span>
@@ -365,11 +420,31 @@ function handlePlaceholderLink(e, url) {
             </button>
           </div>
 
-          <p class="text-sm text-slate-300 leading-relaxed">{{ selectedCert.desc[lang] }}</p>
-
-          <div class="p-3 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-mono text-slate-400">
-            ID: <span class="text-slate-200">{{ selectedCert.credentialId }}</span>
+          <!-- Embedded PDF Preview if pdfUrl exists -->
+          <div
+            v-if="selectedCert.pdfUrl"
+            class="w-full h-[360px] sm:h-[420px] rounded-xl overflow-hidden border border-white/10 bg-[#050510]"
+          >
+            <iframe
+              :src="`${selectedCert.pdfUrl}#toolbar=0&navpanes=0`"
+              :title="selectedCert.title"
+              class="w-full h-full border-0"
+            ></iframe>
           </div>
+
+          <div
+            v-else-if="selectedCert.image && !brokenCertImages[selectedCert.id]"
+            class="w-full rounded-xl overflow-hidden border border-white/10 bg-[#050510]"
+          >
+            <img
+              :src="selectedCert.image"
+              :alt="selectedCert.title"
+              @error="markCertImageBroken(selectedCert.id)"
+              class="w-full max-h-64 object-contain"
+            />
+          </div>
+
+          <p class="text-sm text-slate-300 leading-relaxed">{{ selectedCert.desc[lang] }}</p>
 
           <div class="flex justify-end pt-2 text-xs font-semibold">
             <a

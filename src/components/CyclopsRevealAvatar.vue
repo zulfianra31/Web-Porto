@@ -10,6 +10,8 @@ const boxEl = ref(null)
 const mouseX = ref(50)
 const mouseY = ref(50)
 const isHovering = ref(false)
+const photoBroken = ref(false)
+const cyclopsBroken = ref(false)
 
 function onPointerMove(e) {
   if (!boxEl.value) return
@@ -68,13 +70,14 @@ const revealClipStyle = computed(() => ({
         <div class="relative w-full h-full rounded-full overflow-hidden bg-[#07071a]">
           <!-- BASE LAYER: Normal Photo / Default Portrait -->
           <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#0b1126] to-[#050510]">
-            <img
-              v-if="profile.photoUrl"
-              :src="profile.photoUrl"
-              :alt="profile.fullName"
-              class="w-full h-full object-cover"
-              draggable="false"
-            />
+              <img
+                v-if="profile.photoUrl && !photoBroken"
+                :src="profile.photoUrl"
+                :alt="profile.fullName"
+                @error="photoBroken = true"
+                class="w-full h-full object-cover object-top"
+                draggable="false"
+              />
             <div v-else class="flex flex-col items-center justify-center text-center p-4">
               <span class="text-5xl sm:text-6xl font-extrabold bg-gradient-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent tracking-wider">
                 {{ profile.initials }}
@@ -91,10 +94,11 @@ const revealClipStyle = computed(() => ({
             class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#1a0508] via-[#120309] to-[#050510]"
           >
             <img
-              v-if="profile.cyclopsPhotoUrl"
+              v-if="profile.cyclopsPhotoUrl && !cyclopsBroken"
               :src="profile.cyclopsPhotoUrl"
               alt="Cyclops Mode"
-              class="w-full h-full object-cover"
+              @error="cyclopsBroken = true"
+              class="w-full h-full object-cover object-top"
               draggable="false"
             />
 
