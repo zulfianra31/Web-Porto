@@ -76,8 +76,8 @@ async function submitForm() {
     emit(
       'notify',
       props.lang === 'id'
-        ? '✓ Pesan berhasil dikirim langsung ke email Anda!'
-        : '✓ Message sent directly to your email!',
+        ? '✓ Pesan berhasil terkirim! Terima kasih telah menghubungi.'
+        : '✓ Message sent successfully! Thank you for reaching out.',
     )
     form.value = { name: '', email: '', message: '' }
   } catch {

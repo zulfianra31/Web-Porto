@@ -277,7 +277,7 @@ export const portfolioData = {
       tags: ['Vue 3', 'Vite', 'Tailwind CSS', 'JavaScript'],
       gradient: 'from-indigo-500/30 via-blue-500/20 to-sky-400/20',
       githubUrl: 'https://github.com/zulfianra31/Web-Porto',
-      demoUrl: 'https://github.com/zulfianra31/Web-Porto',
+      demoUrl: 'https://web-porto-rust-gamma.vercel.app/',
       highlights: {
         id: [
           'Kartu lanyard interaktif dengan fisika pegas & portal black hole',
