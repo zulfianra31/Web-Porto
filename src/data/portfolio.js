@@ -59,7 +59,7 @@ export const portfolioData = {
         btnCv: 'Unduh CV',
         btnProjects: 'Lihat Proyek',
         stats: [
-          { label: 'Total Proyek', desc: 'Aplikasi web & eksplorasi teknis', value: '4', tab: 'projects' },
+          { label: 'Total Proyek', desc: 'Aplikasi web, desktop & keamanan', value: '5', tab: 'projects' },
           { label: 'Sertifikat', desc: 'Keahlian & pembelajaran tervalidasi', value: '2', tab: 'certificates' },
           { label: 'Tahun Belajar', desc: 'Perjalanan belajar berkelanjutan', value: '2+', tab: 'techstack' },
         ],
@@ -133,7 +133,7 @@ export const portfolioData = {
         btnCv: 'Download CV',
         btnProjects: 'View Projects',
         stats: [
-          { label: 'Total Projects', desc: 'Web apps & technical explorations', value: '4', tab: 'projects' },
+          { label: 'Total Projects', desc: 'Web, desktop & security builds', value: '5', tab: 'projects' },
           { label: 'Certificates', desc: 'Validated skills & learning labs', value: '2', tab: 'certificates' },
           { label: 'Years Learning', desc: 'Continuous growth journey', value: '2+', tab: 'techstack' },
         ],
@@ -201,6 +201,35 @@ export const portfolioData = {
           'Custom Admin Dashboard / CMS integrated with real-time Firebase Firestore',
           'Protected admin access powered by Firebase Authentication',
           'Interactive Recharts analytics & installable Progressive Web App (PWA)',
+        ],
+      },
+    },
+    {
+      id: 'java-desktop-apps',
+      category: 'Desktop App (Java)',
+      title: 'Java Desktop Applications (3 Personal Apps)',
+      shortDesc: {
+        id: '3 aplikasi desktop Java Swing (Calculator GUI, To-Do List, dan Manajemen Kontak) dengan CRUD, validasi Regex, JTable/JList, dan File I/O.',
+        en: '3 Java Swing desktop apps (Calculator GUI, To-Do List, and Contact Manager) featuring CRUD, Regex validation, JTable/JList, and File I/O.',
+      },
+      fullDesc: {
+        id: 'Kumpulan 3 proyek desktop berbasis Java Swing & AWT: Calculator GUI (desimal, negatif, penanganan bagi nol), To-Do List (CRUD lokal + shortcut Enter), serta Manajemen Kontak (pencarian & filter JTable, validasi telepon/email Regex, penyimpanan lokal File I/O).',
+        en: 'A collection of 3 Java Swing & AWT desktop projects: Calculator GUI (decimals, negatives, divide-by-zero handling), To-Do List (local CRUD + Enter shortcut), and Contact Manager (JTable search/filter, Regex phone/email validation, File I/O persistence).',
+      },
+      tags: ['Java', 'Java Swing', 'File I/O', 'Regex', 'OOP'],
+      gradient: 'from-indigo-500/30 via-blue-600/20 to-cyan-500/20',
+      githubUrl: 'https://github.com/zulfianra31/java-GUI',
+      demoUrl: 'https://github.com/zulfianra31/java-GUI',
+      highlights: {
+        id: [
+          'Calculator GUI dengan penanganan desimal, negatif & pembagian nol',
+          'To-Do List dengan operasi CRUD, penyimpanan lokal & shortcut Enter',
+          'Manajemen Kontak dengan pencarian JTable, validasi Regex & File I/O',
+        ],
+        en: [
+          'Calculator GUI supporting decimals, negatives & divide-by-zero safety',
+          'To-Do List with full CRUD, local persistence & Enter key shortcut',
+          'Contact Manager with JTable filtering, Regex validation & File I/O',
         ],
       },
     },
