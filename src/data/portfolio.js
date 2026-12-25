@@ -18,8 +18,8 @@ export const portfolioData = {
     quickStack: ['Vue 3', 'Vite', 'Tailwind CSS', 'Networking'],
     socials: [
       { name: 'GitHub', handle: '@zulfianra31', url: 'https://github.com/zulfianra31', icon: 'github' },
-      { name: 'LinkedIn', handle: 'Zulfian Rais', url: 'https://linkedin.com', icon: 'linkedin' },
-      { name: 'Instagram', handle: '@zulfian', url: 'https://instagram.com', icon: 'instagram' },
+      { name: 'LinkedIn', handle: 'Zulfian R A', url: 'https://www.linkedin.com/in/zulfian-r-a-863049332/', icon: 'linkedin' },
+      { name: 'Instagram', handle: '@zfian_', url: 'https://www.instagram.com/zfian_/', icon: 'instagram' },
       { name: 'TryHackMe', handle: '@zulfian', url: 'https://tryhackme.com/p/zulfian', icon: 'shield' },
     ],
   },
